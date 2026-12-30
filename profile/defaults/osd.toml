@@ -1,0 +1,6 @@
+# Экранные индикаторы
+volume = true
+brightness = true
+duration_ms = 1300              # 200–10000 мс
+boot = true
+system_scan = false

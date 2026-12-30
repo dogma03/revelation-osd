@@ -52,7 +52,7 @@ PanelWindow {
             onChanged: pct => osd.showLevel(true,pct,false)
         }
     }
-    Timer { id: lifetime; interval: 1300 }
+    Timer { id: lifetime; interval: WidgetPrefs.numberOption("osdDuration", 200, 10000, 1300) }
     AsciiGauge {
         anchors.fill: parent
         percent: osd.percent
