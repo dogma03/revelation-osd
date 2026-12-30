@@ -1,0 +1,20 @@
+{
+  "api": 1,
+  "id": "osd",
+  "title": [
+    "Экранные индикаторы",
+    "On-screen indicators"
+  ],
+  "summary": [
+    "ASCII-индикаторы громкости, яркости и приветствие при входе.",
+    "ASCII volume and brightness indicators and login welcome."
+  ],
+  "requires": [
+    "services"
+  ],
+  "entry": "OsdModule",
+  "binaries": [],
+  "shared": [],
+  "copies": {},
+  "packages": []
+}

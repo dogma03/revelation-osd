@@ -1,0 +1,27 @@
+[Unit]
+Description=Revelation ASCII splash for UID %i
+Before=display-manager.service
+After=local-fs.target systemd-vconsole-setup.service
+ConditionPathExists=/dev/tty1
+
+[Service]
+Type=oneshot
+User=%i
+ExecStart=/usr/bin/python3 -I /usr/local/share/kiroshi/ascii-boot.py --console
+TimeoutStartSec=4s
+TimeoutStopSec=1s
+StandardInput=null
+StandardOutput=tty
+StandardError=journal
+TTYPath=/dev/tty1
+RuntimeDirectory=kiroshi-boot-%i
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+WantedBy=graphical.target
